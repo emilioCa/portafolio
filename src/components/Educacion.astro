@@ -1,0 +1,18 @@
+---
+import { idiomas, titulo } from '../data/formacion';
+import { ui, type Idioma } from '../i18n/ui';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = ui[idioma];
+---
+
+<section id="educacion">
+  <div class="wrap">
+    <h2>{t.educacion}</h2>
+    <div class="cards">
+      <div class="card"><h3>{titulo.nombre[idioma]}</h3><p>{titulo.detalle[idioma]}</p></div>
+      <div class="card"><h3>{t.idiomas}</h3><p>{idiomas[idioma]}</p></div>
+    </div>
+  </div>
+</section>

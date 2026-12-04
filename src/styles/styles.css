@@ -61,7 +61,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}
 .panel .note{font-size:.78rem;color:var(--muted);margin:12px 0 0}
 /* Stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
 .stat{border-left:3px solid var(--brand);padding:4px 0 4px 16px}
 .stat b{font:800 2.4rem var(--head);display:block}
 .stat span{color:var(--muted);font-size:.95rem}
@@ -110,7 +110,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
 .case h3{font-size:1.2rem}.case p{margin:0;color:var(--muted);font-size:.98rem}
 .case .tg{font-size:.85rem;color:var(--brand);font-weight:500}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px}
-.node{font-size:.8rem;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);text-align:center}
+.flow .node{font-size:.8rem;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);text-align:center}
 .arr{color:var(--brand);font-weight:700}
 .stack{display:flex;flex-wrap:wrap;gap:6px}.stack span{font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:1px 10px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
@@ -127,4 +127,26 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
   .nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px}.nav nav{order:3;width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.acciones{display:flex;gap:8px}
+.about .lead{max-width:62ch;margin-bottom:14px}.about .lead:last-of-type{margin:0}
+.case>.btn{align-self:flex-start}
+/* Tarjetas de proyecto: toda la tarjeta lleva al detalle */
+.enlazada{position:relative;transition:border-color .2s}.enlazada:hover{border-color:var(--brand)}
+.enlazada h3 a{text-decoration:none}.enlazada h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.enlazada h3 span{position:absolute;top:20px;right:22px;color:var(--brand)}
+/* Página de proyecto */
+.detalle{max-width:860px;padding-top:48px}
+.volver{color:var(--muted);text-decoration:none;font-size:.95rem}.volver:hover{color:var(--ink)}
+.detalle .tg{margin:32px 0 8px;font-size:.95rem;color:var(--brand);font-weight:500}
+.detalle h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:16px}
+.detalle .lead{margin-bottom:24px}
+.detalle .stack{margin-top:14px}
+.prosa{margin-top:40px}
+.prosa h2{font-size:1.5rem;margin:36px 0 12px}.prosa h3{font-size:1.2rem;margin:28px 0 8px}
+.prosa p,.prosa li{max-width:72ch}.prosa li{margin-bottom:8px}.prosa li::marker{color:var(--brand)}
+.prosa p:has(img){max-width:none}
+.prosa a{color:var(--brand)}
+.prosa pre{overflow-x:auto;padding:16px;border-radius:12px;font-size:.9rem}
+/* Diagramas Mermaid e imágenes: fondo claro en ambos temas para que siempre se lean */
+.prosa svg[id^="mermaid"],.prosa img{display:block;max-width:100%;height:auto;margin:24px auto;padding:16px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .cv-contact{display:none} /* solo visible al imprimir: ver print.css */

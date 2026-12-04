@@ -1,0 +1,84 @@
+---
+import '../styles/styles.css';
+import '../styles/print.css';
+import { ui, type Idioma, type Traducido } from '../i18n/ui';
+import { recurso, rutaCv, rutaInicio } from '../lib/rutas';
+
+interface Props {
+  idioma: Idioma;
+  titulo: string;
+  descripcion: string;
+  descripcionRedes?: string;
+  /** Esta misma página en cada idioma */
+  rutas: Traducido;
+  esInicio?: boolean;
+}
+
+const { idioma, titulo, descripcion, descripcionRedes = descripcion, rutas, esInicio = false } = Astro.props;
+const t = ui[idioma];
+const otro: Idioma = idioma === 'es' ? 'en' : 'es';
+const absoluta = (ruta: string) => new URL(ruta, Astro.site).href;
+const inicio = esInicio ? '' : rutaInicio(idioma);
+const menu = [
+  ['sobre-mi', t.sobreMi],
+  ['proyectos', t.proyectos],
+  ['experiencia', t.experiencia],
+  ['tecnologias', t.tecnologias],
+  ['habilidades', t.habilidades],
+  ['educacion', t.educacion],
+  ['contacto', t.contacto],
+];
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcionRedes} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={absoluta(rutas[idioma])} />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_CL' : 'en_US'} />
+    <meta property="og:image" content={absoluta(recurso('og.png'))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.imagenAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={absoluta(rutas[idioma])} />
+    <link rel="alternate" hreflang="es" href={absoluta(rutas.es)} />
+    <link rel="alternate" hreflang="en" href={absoluta(rutas.en)} />
+    <link rel="alternate" hreflang="x-default" href={absoluta(rutas.es)} />
+    <link rel="icon" href={recurso('favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <script is:inline>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body>
+    <a class="skip" href="#inicio">{t.saltar}</a>
+    <div id="progress" aria-hidden="true"></div>
+    <header class="nav">
+      <div class="wrap">
+        <a class="logo" href={`${inicio}#inicio`}>Emilio Calisto</a>
+        <nav aria-label={t.principal}>
+          {menu.map(([id, texto]) => <a href={`${inicio}#${id}`}>{texto}</a>)}
+        </nav>
+        <span class="acciones">
+          <a class="btn ghost nav-cv" id="lang" href={rutas[otro]} hreflang={otro} lang={otro} aria-label={t.cambiarIdioma}>{otro.toUpperCase()}</a>
+          <a class="btn ghost nav-cv pdf" href={rutaCv(idioma)} download>CV</a>
+          <button type="button" class="icon-btn" id="theme" aria-label={t.cambiarTema}>◐</button>
+        </span>
+      </div>
+    </header>
+    <main id="inicio"><slot /></main>
+    <footer>{t.pie}</footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script>
+      import '../scripts/tema';
+      import '../scripts/navegacion';
+    </script>
+  </body>
+</html>

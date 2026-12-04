@@ -1,0 +1,31 @@
+---
+import { contacto } from '../data/perfil';
+import { ui, type Idioma } from '../i18n/ui';
+import { rutaCv } from '../lib/rutas';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = ui[idioma];
+---
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>{t.contactoTitulo}</h2>
+        <p>{t.contactoTexto}</p>
+      </div>
+      <div class="links">
+        <a class="btn" href={`mailto:${contacto.correo}`}>{t.enviarCorreo} <span>✉</span></a>
+        <button type="button" class="btn ghost" id="copy" data-v={contacto.correo} data-aviso={t.correoCopiado}>{t.copiarCorreo} <span>⧉</span></button>
+        <a class="btn ghost" href={contacto.linkedin} target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a class="btn ghost" href={contacto.github} target="_blank" rel="noopener">GitHub <span>↗</span></a>
+        <a class="btn ghost pdf" href={rutaCv(idioma)} download>{t.descargarCv} <span>⇩</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/copiar';
+</script>

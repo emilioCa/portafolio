@@ -1,0 +1,13 @@
+---
+import { obtenerProyectos, slugDe } from '../../lib/contenido';
+import Proyecto from '../../views/Proyecto.astro';
+
+export async function getStaticPaths() {
+  const proyectos = await obtenerProyectos('es');
+  return proyectos.map((proyecto) => ({ params: { slug: slugDe(proyecto.id) }, props: { proyecto } }));
+}
+
+const { proyecto } = Astro.props;
+---
+
+<Proyecto idioma="es" proyecto={proyecto} />

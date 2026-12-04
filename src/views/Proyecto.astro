@@ -1,0 +1,32 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Flujo from '../components/Flujo.astro';
+import { ui, type Idioma } from '../i18n/ui';
+import Base from '../layouts/Base.astro';
+import { slugDe } from '../lib/contenido';
+import { rutaInicio, rutaProyecto } from '../lib/rutas';
+
+interface Props { idioma: Idioma; proyecto: CollectionEntry<'proyectos'> }
+const { idioma, proyecto } = Astro.props;
+const t = ui[idioma];
+const p = proyecto.data;
+const slug = slugDe(proyecto.id);
+const { Content } = await render(proyecto);
+---
+
+<Base
+  idioma={idioma}
+  titulo={`${p.titulo} · Emilio Calisto`}
+  descripcion={p.resumen}
+  rutas={{ es: rutaProyecto('es', slug), en: rutaProyecto('en', slug) }}
+>
+  <article class="wrap detalle">
+    <a class="volver" href={`${rutaInicio(idioma)}#proyectos`}><span aria-hidden="true">←</span>{' '}{t.volverProyectos}</a>
+    <p class="tg">{`${p.cliente} · ${p.area}`}</p>
+    <h1>{p.titulo}</h1>
+    <p class="lead">{p.resumen}</p>
+    <Flujo idioma={idioma} pasos={p.flujo} />
+    <div class="stack">{p.stack.map((s) => <span>{s}</span>)}</div>
+    <div class="prosa"><Content /></div>
+  </article>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { ui, type Idioma } from '../i18n/ui';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = ui[idioma];
+---
+
+<aside class="panel" aria-label={t.panelDemo} data-normal={t.normal} data-atencion={t.atencion}>
+  <div class="panel-top"><span>{t.panelTitulo}</span><span id="clock">--:--:--</span></div>
+  <div class="kpis">
+    <div class="kpi"><b>{idioma === 'es' ? '10.000' : '10,000'}</b><small>{t.equipos}</small></div>
+    <div class="kpi"><b id="k2">—</b><small>{t.latencia}</small></div>
+    <div class="kpi"><b id="k3">—</b><small>{t.disponibilidad}</small></div>
+  </div>
+  <svg id="spark" viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label={t.grafico}>
+    <polyline id="area" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round" points=""></polyline>
+  </svg>
+  <ul class="alarms" id="alarms"></ul>
+  <p class="note">{t.panelNota}</p>
+</aside>
+
+<script>
+  import '../scripts/panel';
+</script>
