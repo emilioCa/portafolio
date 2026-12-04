@@ -1,0 +1,21 @@
+{
+  "name": "portafolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portafolio y CV de Emilio Calisto Martínez",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/server.mjs . 3000",
+    "lint": "html-validate index.html",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/server.mjs dist 4173",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "html-validate": "^11.25.0"
+  }
+}

@@ -1,0 +1,43 @@
+/* Convierte la página en un CV sobrio. Se usa al imprimir y al generar los PDF. */
+@page{size:A4;margin:15mm 16mm}
+
+/* Siempre en colores claros, aunque el visitante use el tema oscuro */
+html:root{
+  --bg:#fff!important; --surface:#fff!important; --ink:#10233a!important; --muted:#3d4f63!important;
+  --line:#d3dce6!important; --brand:#2a55e5!important; color-scheme:light!important;
+}
+
+/* Elementos interactivos o que repiten contenido */
+.skip,#progress,header.nav,.avail,.cta,.hero p,.panel,.stats,.strip,.avatar,.about h3,.timeline,
+#proyectos,#habilidades,#contacto,footer,#toast,.chips,#experiencia .lead,#tecnologias .lead{display:none!important}
+
+body{font-size:10pt;line-height:1.45}
+body::before{display:none}
+.wrap{max-width:none;padding:0}
+.hero{padding:0}
+.hero .wrap,.about{display:block}
+.hero h1{font-size:24pt}
+.hero h1 span{font-size:12pt;margin-top:4pt}
+.cv-contact{display:block;margin-top:6pt;font-size:9pt;color:var(--muted)}
+.cv-contact a{text-decoration:none}
+
+section{padding:14pt 0 0}
+h2{font-size:13pt;color:var(--brand);border-bottom:1px solid var(--line);padding-bottom:3pt;margin-bottom:7pt;break-after:avoid}
+.lead{max-width:none!important;margin:0 0 4pt!important}
+
+.job{border:0;border-radius:0;margin-bottom:9pt;break-inside:avoid}
+.job summary{padding:0}
+.job summary::after{display:none}
+.job h3,.card h3{font-size:11pt}
+.job .meta,.job .when{font-size:9.5pt}
+.job ul{padding:4pt 0 0 14pt}
+.job li{margin-bottom:3pt;max-width:none}
+
+.skills{display:block}
+.skill,.skill.off{display:inline;padding:0;border:0;opacity:1;transform:none}
+.skill:not(:last-child)::after{content:" · ";color:var(--muted)}
+
+.cards{grid-template-columns:1fr 1fr}
+.card{border:0;padding:0;break-inside:avoid}
+.card h3{margin-bottom:2pt}
+.card p{font-size:10pt}
