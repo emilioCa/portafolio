@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import { ui, type Idioma } from '../i18n/ui';
+import { obtenerExperiencia } from '../lib/contenido';
+import { periodo } from '../lib/fechas';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = ui[idioma];
+const cargos = await Promise.all(
+  (await obtenerExperiencia(idioma)).map(async (c) => ({ ...c.data, Content: (await render(c)).Content })),
+);
+---
+
+<section id="experiencia">
+  <div class="wrap">
+    <h2>{t.experiencia}</h2>
+    <p class="lead">{t.experienciaIntro}</p>
+    {cargos.map(({ Content, ...c }, i) => (
+      <details class="job" open={i === 0}>
+        <summary>
+          <h3>{c.cargo}</h3>
+          <span class="meta">{[c.empresa, c.cliente && `${t.cliente} ${c.cliente}`, c.ubicacion].filter(Boolean).join(' · ')}</span>
+          <span class="when">{periodo(idioma, c.inicio, c.fin)}</span>
+        </summary>
+        <Content />
+      </details>
+    ))}
+  </div>
+</section>

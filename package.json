@@ -5,17 +5,26 @@
   "description": "Portafolio y CV de Emilio Calisto Martínez",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "node scripts/server.mjs . 3000",
-    "lint": "html-validate index.html",
-    "build": "node scripts/build.mjs",
-    "preview": "node scripts/server.mjs dist 4173",
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build && node scripts/pdf.mjs",
+    "lint": "html-validate \"dist/**/*.html\"",
+    "preview": "node scripts/server.mjs",
     "test": "playwright test"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.65.2",
-    "html-validate": "^11.25.0"
+    "html-validate": "^11.25.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "rehype-mermaid": "^3.0.0"
   }
 }

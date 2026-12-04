@@ -1,0 +1,40 @@
+---
+import { cifras, contacto, presentacion, titular } from '../data/perfil';
+import { ui, type Idioma } from '../i18n/ui';
+import PanelNoc from './PanelNoc.astro';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = ui[idioma];
+const { prefijo, frases } = titular[idioma];
+const sinProtocolo = (url: string) => url.replace(/^https:\/\/(www\.)?/, '');
+---
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="avail"><i class="dot"></i>{' '}{t.disponible}</div>
+      <h1>{contacto.nombre}<span>{prefijo && `${prefijo} `}<b id="typed" data-frases={JSON.stringify(frases)}>{frases[0]}</b></span></h1>
+      <div class="cv-contact"><a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>{' · '}<a href={contacto.linkedin}>{sinProtocolo(contacto.linkedin)}</a>{' · '}<a href={contacto.github}>{sinProtocolo(contacto.github)}</a></div>
+      <p>{presentacion[idioma]}</p>
+      <div class="cta">
+        <a class="btn" href="#contacto">{t.hablemos}</a>
+        <a class="btn ghost" href={contacto.linkedin} target="_blank" rel="noopener">{t.verLinkedin}</a>
+        <a class="btn ghost" href={contacto.github} target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <PanelNoc idioma={idioma} />
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      {cifras.map((c) => (
+        <div class="stat"><b data-n={c.valor} data-s={c.sufijo?.[idioma]}>0</b><span>{c.texto[idioma]}</span></div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../scripts/titular';
+  import '../scripts/contadores';
+</script>

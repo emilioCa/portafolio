@@ -1,0 +1,37 @@
+---
+import { titulo } from '../data/formacion';
+import { sobreMi } from '../data/perfil';
+import { ui, type Idioma } from '../i18n/ui';
+import { obtenerExperiencia } from '../lib/contenido';
+import { periodoAnios } from '../lib/fechas';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = ui[idioma];
+
+// La trayectoria se arma con los cargos y el título, del más reciente al más antiguo.
+const hitos = [
+  ...(await obtenerExperiencia(idioma)).map(({ data: c }) => ({
+    fecha: c.inicio,
+    nombre: c.cargo,
+    detalle: `${c.empresa}${c.cliente ? ` (${c.cliente})` : ''} · ${periodoAnios(idioma, c.inicio, c.fin)}`,
+  })),
+  { fecha: titulo.anio, nombre: titulo.hito[idioma], detalle: `${titulo.institucion} · ${titulo.anio}` },
+].sort((a, b) => b.fecha.localeCompare(a.fecha));
+---
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <h2>{t.sobreMi}</h2>
+    <div class="about">
+      <div class="avatar" role="img" aria-label={t.iniciales}>EC</div>
+      <div>
+        {sobreMi[idioma].map((parrafo) => <p class="lead">{parrafo}</p>)}
+        <h3>{t.trayectoria}</h3>
+        <ol class="timeline">
+          {hitos.map((h) => <li><b>{h.nombre}</b><span>{h.detalle}</span></li>)}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

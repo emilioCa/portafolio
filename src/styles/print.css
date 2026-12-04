@@ -1,4 +1,5 @@
 /* Convierte la página en un CV sobrio. Se usa al imprimir y al generar los PDF. */
+@media print{
 @page{size:A4;margin:15mm 16mm}
 
 /* Siempre en colores claros, aunque el visitante use el tema oscuro */
@@ -41,3 +42,4 @@ h2{font-size:13pt;color:var(--brand);border-bottom:1px solid var(--line);padding
 .card{border:0;padding:0;break-inside:avoid}
 .card h3{margin-bottom:2pt}
 .card p{font-size:10pt}
+}

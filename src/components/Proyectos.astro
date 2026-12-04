@@ -1,0 +1,36 @@
+---
+import { contacto } from '../data/perfil';
+import { ui, type Idioma } from '../i18n/ui';
+import { obtenerProyectos, slugDe } from '../lib/contenido';
+import { rutaProyecto } from '../lib/rutas';
+import Flujo from './Flujo.astro';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = ui[idioma];
+const proyectos = await obtenerProyectos(idioma);
+---
+
+<section id="proyectos">
+  <div class="wrap">
+    <h2>{t.proyectos}</h2>
+    <p class="lead">{t.proyectosIntro}</p>
+    <div class="cases">
+      {proyectos.map(({ id, data: p }) => (
+        <article class="case enlazada">
+          <span class="tg">{`${p.cliente} · ${p.area}`}</span>
+          <h3><a href={rutaProyecto(idioma, slugDe(id))}>{p.titulo}{' '}<span aria-hidden="true">→</span></a></h3>
+          <Flujo idioma={idioma} pasos={p.flujo} />
+          <p>{p.resumen}</p>
+          <div class="stack">{p.stack.map((s) => <span>{s}</span>)}</div>
+        </article>
+      ))}
+      <article class="case">
+        <span class="tg">{t.codigoAbierto}</span>
+        <h3>{t.masCodigo}</h3>
+        <p>{t.masCodigoTexto}</p>
+        <a class="btn ghost" href={contacto.github} target="_blank" rel="noopener">{t.verGithub}</a>
+      </article>
+    </div>
+  </div>
+</section>

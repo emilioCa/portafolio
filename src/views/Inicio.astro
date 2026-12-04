@@ -1,0 +1,41 @@
+---
+import Contacto from '../components/Contacto.astro';
+import Educacion from '../components/Educacion.astro';
+import Experiencia from '../components/Experiencia.astro';
+import Habilidades from '../components/Habilidades.astro';
+import Hero from '../components/Hero.astro';
+import Proyectos from '../components/Proyectos.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Tecnologias from '../components/Tecnologias.astro';
+import { principales } from '../data/tecnologias';
+import { ui, type Idioma } from '../i18n/ui';
+import Base from '../layouts/Base.astro';
+import { rutaInicio } from '../lib/rutas';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = ui[idioma];
+---
+
+<Base
+  idioma={idioma}
+  titulo={t.tituloSitio}
+  descripcion={t.descripcion}
+  descripcionRedes={t.descripcionRedes}
+  rutas={{ es: rutaInicio('es'), en: rutaInicio('en') }}
+  esInicio
+>
+  <Hero idioma={idioma} />
+  <div class="wrap">
+    <ul class="strip" aria-label={t.tecnologiasPrincipales}>
+      {principales.map((p) => <li><i style={`background:${p.color}`}></i>{p.nombre}</li>)}
+    </ul>
+  </div>
+  <SobreMi idioma={idioma} />
+  <Proyectos idioma={idioma} />
+  <Experiencia idioma={idioma} />
+  <Tecnologias idioma={idioma} />
+  <Habilidades idioma={idioma} />
+  <Educacion idioma={idioma} />
+  <Contacto idioma={idioma} />
+</Base>

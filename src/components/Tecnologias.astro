@@ -1,0 +1,27 @@
+---
+import { areas } from '../data/tecnologias';
+import { ui, type Idioma, type Traducido } from '../i18n/ui';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = ui[idioma];
+const texto = (n: string | Traducido) => (typeof n === 'string' ? n : n[idioma]);
+---
+
+<section id="tecnologias">
+  <div class="wrap">
+    <h2>{t.tecnologias}</h2>
+    <p class="lead">{t.tecnologiasIntro}</p>
+    <div class="chips" role="group" aria-label={t.filtrar}>
+      <button type="button" class="chip" data-area="" aria-pressed="true">{t.todas}</button>
+      {areas.map((a) => <button type="button" class="chip" data-area={a.id} aria-pressed="false">{texto(a.nombre)}</button>)}
+    </div>
+    <div class="skills" id="skills">
+      {areas.flatMap((a) => a.items.map((item) => <span class="skill" data-area={a.id}>{texto(item)}</span>))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/filtro';
+</script>
