@@ -18,7 +18,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.65.2",
-    "html-validate": "^11.25.0",
+    "html-validate": "^11.30.0",
     "typescript": "^6.0.3"
   },
   "dependencies": {
