@@ -22,7 +22,7 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14",
     "rehype-mermaid": "^3.0.0"
